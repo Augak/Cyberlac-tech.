@@ -1,74 +1,74 @@
-# Content Ops Starter
+# Cyberlac-tech.
 
-![Content Ops Starter](https://assets.stackbit.com/docs/content-ops-starter-thumb.png)
+![Cyberlac-tech — content operations starter](docs/assets/cyberlac-banner.svg)
 
-Netlify starter that's made for customization with a flexible content model, component library, [visual editing](https://docs.netlify.com/visual-editor/overview/) and [Git Content Source](https://docs.netlify.com/create/content-sources/git/).
+**A flexible starting point for content-led websites.**
 
-**⚡ View demo:** [https://content-ops-starter.netlify.app/](https://content-ops-starter.netlify.app/)
+Cyberlac-tech is a customizable content-operations starter based on Netlify’s Content Ops Starter. The repository combines a Next.js site with a flexible content model, reusable components, Git-based content editing, visual-editor configuration and Algolia search setup.
 
-## Table of Contents
+[Repository](https://github.com/Augak/Cyberlac-tech.) · [MIT licence](LICENSE) · [Upstream starter demo](https://content-ops-starter.netlify.app/) *(reference demo, not a Cyberlac.tech deployment)*
 
-- [Deploying to Netlify](#deploying-to-netlify)
-- [Develop with Netlify Visual Editor Locally](#develop-with-netlify-visual-editor-locally)
-- [Building for production](#building-for-production)
-- [Setting Up Algolia Search](#setting-up-algolia-search)
-- [Next Steps](#next-steps)
-- [Support](#support)
+## What is included
 
-## Deploying to Netlify
+- **Next.js 15 + React 19** application structure with TypeScript and Tailwind CSS.
+- **Content model and page components** organised in `content/` and `src/`.
+- **Netlify Visual Editor / Git Content Source** configuration through `stackbit.config.ts` and `@stackbit/cms-git`.
+- **Algolia search integration** dependencies and environment-variable setup.
+- Netlify build configuration and reusable image assets in `public/images/`.
 
-If you click "Deploy to Netlify" button, it will create a new repo for you that looks exactly like this one, and sets that repo up immediately for deployment on Netlify.
+This is a starter to customize. The upstream demo shows the starter experience; it is not evidence of a separately deployed Cyberlac-tech product.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/content-ops-starter)
+## Run locally
 
-## Develop with Netlify Visual Editor Locally
+Use the Node version recorded in `.nvmrc`, then install dependencies and start Next.js:
 
-The typical development process is to begin by working locally. Clone this repository, then run `npm install` in its root directory.
-
-Run the Next.js development server:
-
-```txt
-cd content-ops-starter
+```bash
+npm install
 npm run dev
 ```
 
-Install the [Netlify Visual Editor CLI](https://www.npmjs.com/package/@stackbit/cli). Then open a new terminal window in the same project directory and run the Netlify visual editor dev server:
+Open `http://localhost:3000`. Build and run the production server with:
 
-```txt
+```bash
+npm run build
+npm start
+```
+
+### Optional: Netlify Visual Editor
+
+The starter README documents the Stackbit Visual Editor CLI workflow. Install the CLI, then run it in a second terminal from the repository root:
+
+```bash
 npm install -g @stackbit/cli
 stackbit dev
 ```
 
-This outputs your own Netlify visual editor URL. Open this, register, or sign in, and you will be directed to Netlify's visual editor for your new project.
+Follow the URL printed by the CLI to connect the editor to your Netlify project.
 
-![Next.js Dev + Visual Editor Dev](https://assets.stackbit.com/docs/next-dev-stackbit-dev.png)
+### Optional: Algolia search
 
-## Building for production
+To configure search, create an Algolia application and index, then set these environment variables in your local environment or Netlify site settings:
 
-To build a static site for production, run the following command
+- `NEXT_PUBLIC_ALGOLIA_APP_ID`
+- `NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY` — search-only key
+- `NEXT_PUBLIC_ALGOLIA_INDEX_NAME`
 
-```shell
-npm run build
-```
+Do not commit secret keys. The search integration will not be configured until valid project credentials are supplied.
 
-## Setting Up Algolia Search
+## Project structure
 
-This starter includes Algolia search integration. To set it up:
+| Path | Role |
+| --- | --- |
+| `content/` | Content source |
+| `src/` | Application pages, components, styles and utilities |
+| `public/images/` | Site image and illustration assets |
+| `stackbit.config.ts` | Visual-editor / content-source configuration |
+| `netlify.toml` | Netlify build settings |
 
-1. Create an [Algolia](https://www.algolia.com/) account
-2. Create a new application and index
-3. Set the following environment variables:
-   - `NEXT_PUBLIC_ALGOLIA_APP_ID` - Your Algolia application ID
-   - `NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY` - Your Algolia search-only API key
-   - `NEXT_PUBLIC_ALGOLIA_INDEX_NAME` - Your index name
+## Licence
 
-## Next Steps
+Released under the [MIT License](LICENSE).
 
-Here are a few suggestions on what to do next if you're new to Netlify visual editor:
+---
 
-- Learn [Netlify visual editor overview](https://docs.netlify.com/visual-editor/visual-editing/)
-- Check [Netlify visual editor reference documentation](https://visual-editor-reference.netlify.com/)
-
-## Support
-
-If you get stuck along the way, get help in our [support forums](https://answers.netlify.com/).
+Built to be adapted: make the content model and components fit the site you want to publish.
